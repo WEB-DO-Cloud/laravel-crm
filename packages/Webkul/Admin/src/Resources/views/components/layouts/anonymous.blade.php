@@ -58,7 +58,7 @@
     @else
         <link
             type="image/x-icon"
-            href="{{ vite()->asset('images/favicon.ico') }}"
+            href="{{ branding_asset('favicon') }}"
             rel="shortcut icon"
             sizes="16x16"
         />

@@ -29,7 +29,7 @@
 
         <link
             type="image/x-icon"
-            href="{{ vite()->asset('images/favicon.ico', 'installer') }}"
+            href="{{ branding_asset('favicon') }}"
             rel="shortcut icon"
             sizes="16x16"
         />
@@ -129,7 +129,8 @@
                     <div class="m-auto grid h-[100vh] max-w-[362px] items-end">
                         <div class="grid gap-4">
                             <img
-                                src="{{ vite()->asset('images/krayin-logo.svg', 'installer') }}"
+                                class="h-16 w-auto"
+                                src="{{ branding_asset('logo') }}"
                                 alt="@lang('installer::app.installer.index.krayin-logo')"
                             >
 
@@ -256,20 +257,10 @@
                         <p class="mb-6 w-full place-self-end text-left">
                             <a
                                 class="bg-white text-brandColor underline"
-                                href="https://krayincrm.com/"
+                                href="{{ config('branding.url') }}"
                                 target="_blank"
                             >
-                                @lang('installer::app.installer.index.krayin')
-                            </a>
-
-                            <span>@lang('installer::app.installer.index.krayin-info')</span>
-
-                            <a
-                                class="bg-white text-brandColor underline"
-                                href="https://webkul.com/"
-                                target="_blank"
-                            >
-                                @lang('installer::app.installer.index.webkul')
+                                {{ config('branding.company') }}
                             </a>
                         </p>
                     </div>
@@ -732,7 +723,7 @@
                                     <x-installer::form.control-group.control
                                         type="text"
                                         name="app_name"
-                                        ::value="envData.app_name ?? 'Krayin'"
+                                        ::value="envData.app_name ?? '{{ config('branding.name') }}'"
                                         rules="required"
                                         :label="trans('installer::app.installer.index.environment-configuration.application-name')"
                                         :placeholder="trans('installer::app.installer.index.environment-configuration.krayin')"
@@ -1022,19 +1013,13 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between px-4 py-2.5">
+                    <div class="flex items-center justify-end px-4 py-2.5">
                         <a
-                            href="https://forums.krayincrm.com/"
+                            href="{{ config('branding.url') }}"
+                            target="_blank"
                             class="cursor-pointer text-xs font-semibold text-brandColor"
                         >
-                            @lang('installer::app.installer.index.installation-completed.krayin-forums')
-                        </a>
-
-                        <a
-                            href="https://krayincrm.com/extensions/"
-                            class="cursor-pointer rounded-md border border-brandColor bg-white px-3 py-1.5 font-semibold text-brandColor hover:opacity-90"
-                        >
-                            @lang('installer::app.installer.index.installation-completed.explore-krayin-extensions')
+                            {{ config('branding.company') }}
                         </a>
                     </div>
                 </div>
@@ -1100,7 +1085,7 @@
 
                                         this.envData = { ...this.envData, ...params };
                                     } else {
-                                        setErrors({ 'db_connection': ["Krayin currently supports MySQL and MariaDB only."] });
+                                        setErrors({ 'db_connection': ["{{ config('branding.name') }} currently supports MySQL and MariaDB only."] });
                                     }
                                 },
 

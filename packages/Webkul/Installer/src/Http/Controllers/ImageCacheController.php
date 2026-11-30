@@ -3,8 +3,6 @@
 namespace Webkul\Installer\Http\Controllers;
 
 use Illuminate\Http\Response as IlluminateResponse;
-use Illuminate\Support\Facades\Cache;
-use Intervention\Image\Image;
 
 class ImageCacheController
 {
@@ -16,60 +14,21 @@ class ImageCacheController
     protected $template;
 
     /**
-     * Logo
+     * Get HTTP response of the product logo.
      *
-     * @var string
-     */
-    const KRAYIN_LOGO = 'https://updates.krayincrm.com/krayin.png';
-
-    /**
-     * Get HTTP response of template applied image file
+     * Older layouts preloaded this route. It serves the local Lyris mark
+     * instead of fetching a logo from the upstream project.
      *
      * @param  string  $filename
      * @return Illuminate\Http\Response
      */
     public function getImage($filename)
     {
-        try {
-            $content = Cache::remember('krayin-logo', 10080, function () {
-                return $this->getImageFromUrl(self::KRAYIN_LOGO);
-            });
-        } catch (\Exception $e) {
-            $content = '';
-        }
+        $path = public_path((string) config('branding.assets.logo'));
+
+        $content = is_file($path) ? (string) file_get_contents($path) : '';
 
         return $this->buildResponse($content);
-    }
-
-    /**
-     * Init from given URL
-     *
-     * @param  string  $url
-     * @return Image
-     */
-    public function getImageFromUrl($url)
-    {
-        $domain = config('app.url');
-
-        $options = [
-            'http' => [
-                'method' => 'GET',
-                'protocol_version' => 1.1, // force use HTTP 1.1 for service mesh environment with envoy
-                'header' => "Accept-language: en\r\n".
-                "Domain: $domain\r\n".
-                "User-Agent: Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.71 Safari/537.36\r\n",
-            ],
-        ];
-
-        $context = stream_context_create($options);
-
-        if ($data = @file_get_contents($url, false, $context)) {
-            return $data;
-        }
-
-        throw new \Exception(
-            'Unable to init from given url ('.$url.').'
-        );
     }
 
     /**

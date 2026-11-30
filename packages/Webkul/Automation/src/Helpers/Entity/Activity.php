@@ -315,7 +315,7 @@ class Activity extends AbstractEntity
         $content = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Krayincrm//Krayincrm//EN',
+            'PRODID:-//Lyris CRM//Lyris CRM//EN',
             'METHOD:REQUEST',
             'BEGIN:VEVENT',
             'UID:'.time().'-'.$activity->id,

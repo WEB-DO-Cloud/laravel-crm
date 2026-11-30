@@ -14,15 +14,15 @@
             @else
                 <img
                     class="h-10 max-sm:hidden"
-                    src="{{ request()->cookie('dark_mode') ? vite()->asset('images/dark-logo.svg') : vite()->asset('images/logo.svg') }}"
+                    src="{{ request()->cookie('dark_mode') ? branding_asset('logo_dark') : branding_asset('logo') }}"
                     id="logo-image"
                     alt="{{ config('app.name') }}"
                 />
 
                 <img
                     class="h-10 sm:hidden"
-                    src="{{ request()->cookie('dark_mode') ? vite()->asset('images/mobile-dark-logo.svg') : vite()->asset('images/mobile-light-logo.svg') }}"
-                    id="logo-image"
+                    src="{{ request()->cookie('dark_mode') ? branding_asset('icon_dark') : branding_asset('icon') }}"
+                    id="mobile-logo-image"
                     alt="{{ config('app.name') }}"
                 />
             @endif
@@ -91,8 +91,8 @@
                         />
                     @else
                         <img
-                            src="{{ request()->cookie('dark_mode') ? vite()->asset('images/dark-logo.svg') : vite()->asset('images/logo.svg') }}"
-                            id="logo-image"
+                            src="{{ request()->cookie('dark_mode') ? branding_asset('icon_dark') : branding_asset('icon') }}"
+                            id="menu-logo-image"
                             alt="{{ config('app.name') }}"
                             width="24"
                             height="24"
@@ -156,9 +156,13 @@
                 return {
                     isDarkMode: {{ request()->cookie('dark_mode') ?? 0 }},
 
-                    logo: "{{ vite()->asset('images/logo.svg') }}",
+                    logo: "{{ branding_asset('logo') }}",
 
-                    dark_logo: "{{ vite()->asset('images/dark-logo.svg') }}",
+                    dark_logo: "{{ branding_asset('logo_dark') }}",
+
+                    icon: "{{ branding_asset('icon') }}",
+
+                    icon_dark: "{{ branding_asset('icon_dark') }}",
                 };
             },
 
@@ -174,14 +178,38 @@
 
                     document.documentElement.classList.toggle('dark', this.isDarkMode === 1);
 
+                    const logo = document.getElementById('logo-image');
+                    const mobileLogo = document.getElementById('mobile-logo-image');
+                    const menuLogo = document.getElementById('menu-logo-image');
+
                     if (this.isDarkMode) {
                         this.$emitter.emit('change-theme', 'dark');
 
-                        document.getElementById('logo-image').src = this.dark_logo;
+                        if (logo) {
+                            logo.src = this.dark_logo;
+                        }
+
+                        if (mobileLogo) {
+                            mobileLogo.src = this.icon_dark;
+                        }
+
+                        if (menuLogo) {
+                            menuLogo.src = this.icon_dark;
+                        }
                     } else {
                         this.$emitter.emit('change-theme', 'light');
 
-                        document.getElementById('logo-image').src = this.logo;
+                        if (logo) {
+                            logo.src = this.logo;
+                        }
+
+                        if (mobileLogo) {
+                            mobileLogo.src = this.icon;
+                        }
+
+                        if (menuLogo) {
+                            menuLogo.src = this.icon;
+                        }
                     }
                 },
 

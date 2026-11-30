@@ -163,6 +163,14 @@
         <div class="page">
             <!-- Header -->
             <div class="page-header">
+                <img
+                    src="{{ branding_logo_data_uri() }}"
+                    alt="{{ config('app.name') }}"
+                    style="height: 42px; width: auto;"
+                />
+
+                <br />
+
                 <b>@lang('admin::app.quotes.index.pdf.title')</b>
             </div>
 

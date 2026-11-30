@@ -32,7 +32,7 @@
                     @else
                         <img
                             class="w-max"
-                            src="{{ vite()->asset('images/logo.svg') }}"
+                            src="{{ branding_asset('logo') }}"
                             alt="{{ config('app.name') }}"
                         />
                     @endif
